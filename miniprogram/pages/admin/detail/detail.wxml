@@ -1,0 +1,85 @@
+<!--pages/admin/detail/detail.wxml - 浅色卡片式管理端详情页-->
+<view class="page-container">
+  <view wx:if="{{order}}">
+    <!-- 工单状态 -->
+    <view class="status-card">
+      <view class="status-header">
+        <text class="status-label">工单状态</text>
+        <view class="status-tag status-{{order.status}}">{{statusMap[order.status]}}</view>
+      </view>
+      <view class="status-time">工单编号：{{order._id}}</view>
+      <view class="status-time">创建时间：{{order.createTime}}</view>
+      <view class="status-time">更新时间：{{order.updateTime || order.createTime}}</view>
+    </view>
+
+    <!-- 客户信息 -->
+    <view class="info-card">
+      <view class="card-title">客户信息</view>
+      <view class="info-row">
+        <text class="info-label">客户姓名</text>
+        <text class="info-value">{{order.customerName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话</text>
+        <text class="info-value">{{order.customerPhone}}</text>
+      </view>
+      <view class="action-row">
+        <button class="action-btn-call" bindtap="makeCall">拨打电话</button>
+      </view>
+    </view>
+
+    <!-- 装修信息 -->
+    <view class="info-card">
+      <view class="card-title">装修信息</view>
+      <view class="info-row">
+        <text class="info-label">装修类型</text>
+        <text class="info-value">{{order.decorationType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">小区名称</text>
+        <text class="info-value">{{order.communityName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">房屋面积</text>
+        <text class="info-value">{{order.area}}㎡</text>
+      </view>
+      <view class="info-row" wx:if="{{order.houseType}}">
+        <text class="info-label">户型</text>
+        <text class="info-value">{{order.houseType}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.budget}}">
+        <text class="info-label">预算范围</text>
+        <text class="info-value">{{order.budget}}万元</text>
+      </view>
+      <view class="info-row" wx:if="{{order.expectation}}">
+        <text class="info-label">期望入住</text>
+        <text class="info-value">{{order.expectation}}</text>
+      </view>
+    </view>
+
+    <!-- 需求描述 -->
+    <view class="info-card" wx:if="{{order.requirements}}">
+      <view class="card-title">需求描述</view>
+      <view class="requirements-text">{{order.requirements}}</view>
+    </view>
+
+    <!-- 管理员备注 -->
+    <view class="info-card">
+      <view class="card-title">管理员备注</view>
+      <textarea class="note-textarea" placeholder="添加备注信息..." value="{{adminNote}}" bindinput="onNoteInput" maxlength="500" auto-height />
+    </view>
+
+    <!-- 底部操作按钮 -->
+    <view class="action-section" wx:if="{{order.status !== 'cancelled'}}">
+      <view class="action-buttons">
+        <button wx:if="{{order.status === 'pending'}}" class="action-btn-primary" bindtap="acceptOrder" disabled="{{updating}}">确认接单</button>
+        <button wx:if="{{order.status === 'accepted'}}" class="action-btn-danger" bindtap="cancelOrder" disabled="{{updating}}">取消工单</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:else class="loading-state">
+    <text>加载中...</text>
+  </view>
+</view>

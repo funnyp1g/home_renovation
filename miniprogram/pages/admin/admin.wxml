@@ -1,0 +1,91 @@
+<!--pages/admin/admin.wxml - 浅色卡片式管理端-->
+<view class="page-container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{statusFilter === '' ? 'active' : ''}}" data-status="" bindtap="onFilterTap">全部</view>
+    <view class="filter-item {{statusFilter === 'pending' ? 'active' : ''}}" data-status="pending" bindtap="onFilterTap">待接单</view>
+    <view class="filter-item {{statusFilter === 'accepted' ? 'active' : ''}}" data-status="accepted" bindtap="onFilterTap">已接单</view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <view class="stat-value">{{stats.total}}</view>
+      <view class="stat-label">总工单</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.pending}}</view>
+      <view class="stat-label">待接单</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.accepted}}</view>
+      <view class="stat-label">已接单</view>
+    </view>
+  </view>
+
+  <!-- 工单列表 -->
+  <view class="order-list">
+    <block wx:if="{{orderList.length > 0}}">
+      <view class="order-card" wx:for="{{orderList}}" wx:key="_id" bindtap="onOrderTap" data-order="{{item}}">
+        <!-- 卡片头部 -->
+        <view class="card-header">
+          <view class="card-avatar">
+            <text class="avatar-text">{{item.customerName[0]}}</text>
+          </view>
+          <view class="card-info">
+            <view class="card-title-row">
+              <text class="card-title">{{item.customerName}}提交的装修申请</text>
+            </view>
+            <text class="card-subtitle">{{item.communityName}}</text>
+          </view>
+          <view class="status-badge {{item.status}}">
+            <text>{{statusMap[item.status]}}</text>
+          </view>
+        </view>
+
+        <!-- 卡片内容 -->
+        <view class="card-content">
+          <view class="info-row">
+            <text class="info-label">客户名称</text>
+            <text class="info-value">{{item.customerName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">联系电话</text>
+            <text class="info-value">{{item.customerPhone}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">装修类型</text>
+            <text class="info-value">{{item.decorationType}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">房屋面积</text>
+            <text class="info-value">{{item.area}}㎡</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">提交时间</text>
+            <text class="info-value">{{item.createTime}}</text>
+          </view>
+        </view>
+
+        <!-- 卡片底部操作 -->
+        <view class="card-footer">
+          <button class="card-btn" catchtap="makeCall" data-phone="{{item.customerPhone}}">拨打电话</button>
+          <button class="card-btn primary" catchtap="onOrderTap" data-order="{{item}}">查看详情</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <block wx:else>
+      <view class="empty-state">
+        <view class="empty-icon">📋</view>
+        <view class="empty-text">暂无工单</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{hasMore}}">
+    <text>加载更多...</text>
+  </view>
+</view>

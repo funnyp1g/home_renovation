@@ -1,0 +1,204 @@
+/* pages/login/login.wxss - 微信小程序原生风格 */
+
+page {
+  background-color: #EDEDED;
+  min-height: 100vh;
+}
+
+.login-container {
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ========== Logo区域 ========== */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+  background-color: #FFFFFF;
+}
+
+.logo-box {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #07C160 0%, #10B981 100%);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.logo-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.app-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8rpx;
+}
+
+.app-slogan {
+  font-size: 26rpx;
+  color: #888888;
+}
+
+/* ========== 表单区域 - 微信原生cell样式 ========== */
+.form-section {
+  margin-top: 24rpx;
+  background-color: #FFFFFF;
+}
+
+.form-cell {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  padding: 0 32rpx;
+  background-color: #FFFFFF;
+  border-bottom: 1rpx solid #E5E5E5;
+}
+
+.form-cell:last-child {
+  border-bottom: none;
+}
+
+.cell-label {
+  width: 140rpx;
+  font-size: 34rpx;
+  color: #000000;
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.optional-tag {
+  font-size: 24rpx;
+  color: #B2B2B2;
+  margin-left: 4rpx;
+}
+
+.cell-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 96rpx;
+}
+
+/* 输入框 */
+.cell-input {
+  flex: 1;
+  font-size: 34rpx;
+  color: #000000;
+  text-align: right;
+  height: 96rpx;
+}
+
+.input-placeholder {
+  color: #B2B2B2;
+}
+
+/* 箭头 */
+.cell-arrow {
+  font-size: 28rpx;
+  color: #C7C7CC;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 头像选择按钮 ========== */
+.avatar-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  line-height: normal;
+  height: 96rpx;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-img {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.avatar-default {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 8rpx;
+  background-color: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.default-icon {
+  font-size: 40rpx;
+  color: #CCCCCC;
+  font-weight: 300;
+}
+
+/* ========== 登录按钮 ========== */
+.button-section {
+  padding: 64rpx 32rpx;
+}
+
+.login-btn {
+  width: 100%;
+  height: 88rpx;
+  background-color: #07C160;
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 500;
+  border-radius: 8rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn:active {
+  background-color: #06AD56;
+}
+
+.login-btn[disabled] {
+  background-color: #9ED99A;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========== 底部提示 ========== */
+.footer-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #B2B2B2;
+}

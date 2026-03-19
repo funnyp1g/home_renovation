@@ -1,0 +1,144 @@
+<!--pages/submit/submit.wxml-->
+<view class="page-container">
+  <form bindsubmit="onSubmit">
+    <!-- 表单头部 -->
+    <view class="form-header">
+      <view class="form-title">提交装修需求</view>
+      <view class="form-desc">填写您的需求，我们将尽快与您联系</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-group">
+      <view class="section-title">
+        <text>基本信息</text>
+      </view>
+      <view class="form-row">
+        <view class="form-label">客户姓名</view>
+        <view class="input-wrapper">
+          <input class="form-input" name="customerName" placeholder="请输入您的姓名" value="{{customerName}}" bindinput="onInput" data-field="customerName" bindblur="onBlur" data-field="customerName" />
+        </view>
+      </view>
+      <view wx:if="{{formErrors.customerName}}" class="error-tip">{{formErrors.customerName}}</view>
+
+      <view class="form-row">
+        <view class="form-label">联系电话</view>
+        <view class="input-wrapper">
+          <input class="form-input" name="customerPhone" type="number" maxlength="11" placeholder="请输入手机号码" value="{{customerPhone}}" bindinput="onInput" data-field="customerPhone" bindblur="onBlur" data-field="customerPhone" />
+        </view>
+      </view>
+      <view wx:if="{{formErrors.customerPhone}}" class="error-tip">{{formErrors.customerPhone}}</view>
+    </view>
+
+    <!-- 装修信息 -->
+    <view class="form-group">
+      <view class="section-title">
+        <text>装修信息</text>
+      </view>
+
+      <!-- 装修类型 -->
+      <view class="form-row">
+        <view class="form-label">装修类型</view>
+        <view class="picker-wrapper">
+          <picker name="decorationType" range="{{decorationTypes}}" range-key="label" value="{{decorationTypeIndex}}" bindchange="onDecorationTypeChange">
+            <view class="picker-content">
+              <view wx:if="{{decorationTypeIndex === null}}" class="picker-placeholder">请选择装修类型</view>
+              <view wx:else class="picker-value">{{decorationTypes[decorationTypeIndex].label}}</view>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view wx:if="{{formErrors.decorationType}}" class="error-tip">{{formErrors.decorationType}}</view>
+
+      <!-- 小区名称 -->
+      <view class="form-row">
+        <view class="form-label">小区名称</view>
+        <view class="input-wrapper">
+          <input class="form-input" name="communityName" placeholder="请输入小区名称" value="{{communityName}}" bindinput="onCommunityInput" bindblur="onCommunityBlur" />
+        </view>
+      </view>
+      <view wx:if="{{formErrors.communityName}}" class="error-tip">{{formErrors.communityName}}</view>
+
+      <!-- 房屋面积 -->
+      <view class="form-row">
+        <view class="form-label">房屋面积</view>
+        <view class="input-wrapper input-with-unit">
+          <input class="form-input" name="area" type="digit" placeholder="请输入建筑面积" value="{{area}}" bindinput="onInput" data-field="area" bindblur="onBlur" data-field="area" />
+          <text class="input-unit">㎡</text>
+        </view>
+      </view>
+      <view wx:if="{{formErrors.area}}" class="error-tip">{{formErrors.area}}</view>
+
+      <!-- 户型 -->
+      <view class="form-row">
+        <view class="form-label">户型</view>
+        <view class="picker-wrapper">
+          <picker name="houseType" range="{{houseTypes}}" value="{{houseTypeIndex}}" bindchange="onHouseTypeChange">
+            <view class="picker-content">
+              <view wx:if="{{houseTypeIndex === null}}" class="picker-placeholder">请选择户型</view>
+              <view wx:else class="picker-value">{{houseTypes[houseTypeIndex]}}</view>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 预算范围 -->
+      <view class="form-row">
+        <view class="form-label">预算范围</view>
+        <view class="picker-wrapper">
+          <picker name="budget" range="{{budgetRanges}}" range-key="label" value="{{budgetIndex}}" bindchange="onBudgetChange">
+            <view class="picker-content">
+              <view wx:if="{{budgetIndex === null}}" class="picker-placeholder">请选择预算范围</view>
+              <view wx:else class="picker-value">{{budgetRanges[budgetIndex].label}}</view>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 期望入住 -->
+      <view class="form-row">
+        <view class="form-label">期望入住</view>
+        <view class="picker-wrapper">
+          <picker mode="date" name="expectation" value="{{expectation}}" bindchange="onExpectationChange">
+            <view class="picker-content">
+              <view wx:if="{{!expectation}}" class="picker-placeholder">请选择期望入住时间</view>
+              <view wx:else class="picker-value">{{expectation}}</view>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 需求描述 -->
+    <view class="form-group">
+      <view class="section-title">
+        <text>需求描述</text>
+      </view>
+      <view class="textarea-wrapper">
+        <textarea class="form-textarea" name="requirements" placeholder="请描述您的装修需求，如风格偏好、功能需求等" maxlength="500" bindinput="onRequirementsInput" />
+        <view class="textarea-count">{{requirementsLength}}/500</view>
+      </view>
+    </view>
+
+    <!-- 服务区域说明 -->
+    <view class="service-area-note">
+      <text class="note-icon">ℹ️</text>
+      <text class="note-text">温馨提示：请填写真实有效的信息，我们将尽快与您联系。</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="submit-btn btn-primary" formType="submit" loading="{{submitting}}" disabled="{{submitting}}">
+        <text class="btn-text">{{submitting ? '提交中...' : '提交需求'}}</text>
+      </button>
+    </view>
+
+    <!-- 服务区域提示 -->
+    <view class="footer-notice">
+      <text class="footer-notice-text">平台仅服务上虞地区，请确保您所在地为上虞</text>
+    </view>
+  </form>
+</view>

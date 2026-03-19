@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "orders": {
+      "read": "auth.openid == resource._openid",
+      "write": "auth.openid == resource._openid"
+    }
+  }
+}

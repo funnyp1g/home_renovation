@@ -1,0 +1,85 @@
+<!--pages/login/login.wxml - 微信小程序原生风格登录页面-->
+<view class="login-container">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo-box">
+      <text class="logo-text">虞美居</text>
+    </view>
+    <text class="app-name">虞美居</text>
+    <text class="app-slogan">专业装修 · 高性价比</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <!-- 头像选择 -->
+    <view class="form-cell">
+      <text class="cell-label">头像</text>
+      <button
+        class="avatar-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatar"
+      >
+        <image
+          wx:if="{{userInfo.avatarUrl}}"
+          class="avatar-img"
+          src="{{userInfo.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-default">
+          <text class="default-icon">+</text>
+        </view>
+        <text class="cell-arrow">></text>
+      </button>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="form-cell">
+      <view class="cell-label">昵称</view>
+      <view class="cell-content">
+        <input
+          class="cell-input"
+          type="nickname"
+          placeholder="点击获取微信昵称"
+          placeholder-class="input-placeholder"
+          value="{{userInfo.nickName}}"
+          bindblur="onNickNameBlur"
+          bindinput="onNickNameInput"
+        />
+        <text class="cell-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-cell">
+      <view class="cell-label">手机号</view>
+      <view class="cell-content">
+        <input
+          class="cell-input"
+          type="number"
+          placeholder="请输入手机号"
+          placeholder-class="input-placeholder"
+          value="{{userInfo.phoneNumber}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="button-section">
+    <button
+      class="login-btn"
+      bindtap="doLogin"
+      disabled="{{isLoggingIn}}"
+    >
+      {{isLoggingIn ? '登录中...' : '登录'}}
+    </button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-section">
+    <text class="footer-text">登录即表示同意相关服务条款</text>
+    <text class="footer-text">服务区域：绍兴市上虞区</text>
+  </view>
+</view>

@@ -1,0 +1,254 @@
+/* pages/order-detail/detail.wxss - 现代蓝色系风格 */
+
+/* 页面容器 - 浅色背景 */
+.page-container {
+  padding: 24rpx;
+  padding-bottom: 40rpx;
+  background-color: #F8FAFC;
+  min-height: 100vh;
+}
+
+/* ========================================
+   状态卡片 - 蓝色渐变风格
+   ======================================== */
+.status-card {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.3);
+}
+
+.status-tag {
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  background-color: #FFFFFF;
+  color: #2563EB;
+}
+
+.status-time {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* IconFont 图标样式 */
+.detail-icon {
+  font-size: 32rpx;
+  color: #64748B;
+}
+
+.detail-icon.primary {
+  color: #2563EB;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  color: #FFFFFF;
+}
+
+/* ========================================
+   信息卡片 - 白色卡片风格
+   ======================================== */
+.info-card {
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid #E2E8F0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.info-row {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #64748B;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.action-row {
+  padding-top: 24rpx;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  width: 200rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.3);
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  color: #FFFFFF;
+}
+
+/* ========================================
+   信息卡片 - 白色卡片风格
+   ======================================== */
+.info-card {
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+  background-color: #F8FAFC;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #E2E8F0;
+}
+
+/* ========================================
+   状态说明卡片
+   ======================================== */
+.status-help {
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  border: 1rpx solid #E2E8F0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.help-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 24rpx;
+}
+
+.help-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  gap: 24rpx;
+}
+
+.help-status {
+  width: 140rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  text-align: center;
+}
+
+.help-desc {
+  flex: 1;
+  font-size: 26rpx;
+  color: #64748B;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 200rpx;
+  font-size: 28rpx;
+  color: #64748B;
+}
+
+/* ========================================
+   取消按钮
+   ======================================== */
+.cancel-section {
+  padding: 32rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.cancel-section .cancel-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #FEF2F2;
+  color: #EF4444;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 16rpx;
+  border: 2rpx solid #FECACA;
+}
+
+.cancel-section .cancel-btn::after {
+  border: none;
+}
+
+.cancel-section .cancel-btn:active {
+  background-color: #FEE2E2;
+}
+
+/* ========================================
+   状态样式 - 蓝色系风格
+   ======================================== */
+
+/* 待处理 - 蓝色 */
+.status-pending {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #2563EB;
+}
+
+/* 已接单 - 灰色 */
+.status-accepted {
+  background-color: #F1F5F9;
+  color: #64748B;
+}
+
+/* 处理中 - 蓝色 */
+.status-processing {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3B82F6;
+}
+
+/* 已完成 - 绿色 */
+.status-completed {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+/* 已取消 - 红色 */
+.status-cancelled {
+  background-color: #FEF2F2;
+  color: #EF4444;
+}

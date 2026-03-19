@@ -1,0 +1,367 @@
+/* pages/submit/submit.wxss - 现代蓝色系表单设计 */
+
+/* 页面容器 - 浅灰背景 */
+.page-container {
+  min-height: 100vh;
+  background-color: #F8FAFC;
+  padding: 24rpx 32rpx 48rpx;
+}
+
+/* ========================================
+   服务区域提示
+   ======================================== */
+.service-notice {
+  margin: -24rpx -32rpx 24rpx;
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  padding: 24rpx 40rpx;
+}
+
+.notice-content {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.notice-icon {
+  font-size: 32rpx;
+}
+
+.notice-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* ========================================
+   表单头部
+   ======================================== */
+.form-header {
+  background-color: #FFFFFF;
+  padding: 40rpx 40rpx 32rpx;
+  margin: -24rpx -32rpx 24rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.form-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 12rpx;
+}
+
+.form-desc {
+  font-size: 28rpx;
+  color: #64748B;
+}
+
+/* ========================================
+   表单分组 - 白色卡片风格
+   ======================================== */
+.form-group {
+  margin-bottom: 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  border: 1rpx solid #E2E8F0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 32rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.section-icon-text {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+/* IconFont 图标样式 */
+.notice-icon {
+  font-size: 32rpx;
+  color: #FFFFFF;
+}
+
+.note-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   表单行
+   ======================================== */
+.form-row {
+  margin-bottom: 32rpx;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1E293B;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+/* ========================================
+   输入框包装器 - 整个区域可点击
+   ======================================== */
+.input-wrapper {
+  width: 100%;
+  background-color: #F8FAFC;
+  border-radius: 12rpx;
+  border: 1rpx solid #E2E8F0;
+  overflow: hidden;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background-color: transparent;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #1E293B;
+  border: none;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border: none;
+}
+
+.form-input::placeholder {
+  color: #94A3B8;
+}
+
+/* ========================================
+   选择器包装器 - 整个区域可点击
+   ======================================== */
+.picker-wrapper {
+  width: 100%;
+  background-color: #F8FAFC;
+  border-radius: 12rpx;
+  border: 1rpx solid #E2E8F0;
+  overflow: hidden;
+}
+
+.picker-wrapper picker {
+  width: 100%;
+  display: block;
+}
+
+.picker-content {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.picker-placeholder {
+  color: #94A3B8;
+  font-size: 30rpx;
+  flex: 1;
+}
+
+.picker-value {
+  color: #1E293B;
+  font-size: 30rpx;
+  flex: 1;
+}
+
+.picker-arrow {
+  font-size: 32rpx;
+  color: #94A3B8;
+  margin-left: 16rpx;
+  font-weight: 300;
+}
+
+/* 带单位的输入框 */
+.input-with-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-unit .form-input {
+  padding-right: 70rpx;
+}
+
+.input-unit {
+  position: absolute;
+  right: 24rpx;
+  font-size: 28rpx;
+  color: #64748B;
+  pointer-events: none;
+}
+
+/* ========================================
+   错误提示
+   ======================================== */
+.error-tip {
+  font-size: 24rpx;
+  color: #EF4444;
+  margin-top: -16rpx;
+  margin-bottom: 16rpx;
+  padding-left: 4rpx;
+}
+
+/* ========================================
+   文本域
+   ======================================== */
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #F8FAFC;
+  border-radius: 12rpx;
+  border: 1rpx solid #E2E8F0;
+  overflow: hidden;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 240rpx;
+  background-color: transparent;
+  padding: 24rpx;
+  font-size: 30rpx;
+  color: #1E293B;
+  border: none;
+  box-sizing: border-box;
+}
+
+.form-textarea::placeholder {
+  color: #94A3B8;
+}
+
+.textarea-count {
+  position: absolute;
+  bottom: 16rpx;
+  right: 24rpx;
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+/* ========================================
+   户型预览
+   ======================================== */
+.layout-preview {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+  border: 1rpx solid rgba(37, 99, 235, 0.2);
+}
+
+.layout-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.layout-tag-item {
+  font-size: 26rpx;
+  color: #2563EB;
+  background-color: rgba(37, 99, 235, 0.1);
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+/* ========================================
+   服务区域说明
+   ======================================== */
+.service-area-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  background-color: rgba(37, 99, 235, 0.08);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.note-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.note-text {
+  font-size: 26rpx;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+/* ========================================
+   提交按钮区域
+   ======================================== */
+.submit-section {
+  margin-top: 24rpx;
+  padding: 0 32rpx;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  border-radius: 16rpx;
+  border: none;
+  transition: all 200ms ease;
+}
+
+.submit-icon-text {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+/* 主按钮 - 蓝色渐变 */
+.btn-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.3);
+}
+
+.submit-btn .btn-text {
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.submit-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(37, 99, 235, 0.2);
+}
+
+.submit-btn[disabled] {
+  opacity: 0.6;
+}
+
+/* ========================================
+   底部服务区域提示
+   ======================================== */
+.footer-notice {
+  margin-top: 32rpx;
+  padding: 24rpx 32rpx 48rpx;
+  text-align: center;
+}
+
+.footer-notice-text {
+  font-size: 26rpx;
+  color: #64748B;
+  line-height: 1.6;
+}

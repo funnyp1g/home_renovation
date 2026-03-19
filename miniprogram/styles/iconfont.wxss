@@ -1,0 +1,68 @@
+/* iconfont.wxss - Emoji图标方案 */
+/* 精简版本：仅保留必要的Emoji图标 */
+
+/* ========== 图标基础样式 ========== */
+.iconfont {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* ========== 图标尺寸 ========== */
+.icon-xs { font-size: 24rpx; width: 24rpx; height: 24rpx; }
+.icon-sm { font-size: 28rpx; width: 28rpx; height: 28rpx; }
+.icon-md { font-size: 32rpx; width: 32rpx; height: 32rpx; }
+.icon-lg { font-size: 40rpx; width: 40rpx; height: 40rpx; }
+.icon-xl { font-size: 48rpx; width: 48rpx; height: 48rpx; }
+
+/* ========== 图标颜色 ========== */
+.icon-primary { color: #2563EB; }
+.icon-white { color: #FFFFFF; }
+.icon-gray { color: #64748B; }
+
+/* ========== 必要Emoji图标定义 ========== */
+
+/* 位置图标 - 服务区域标识 */
+.icon-location:before { content: "📍"; }
+
+/* 电话图标 - 联系弹窗 */
+.icon-phone:before { content: "📞"; }
+
+/* ========== 首页图标样式 ========== */
+.hero-icon {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ========== 管理端图标（现在使用文字徽章） ========== */
+.stat-icon-box {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.stat-icon-box.primary {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.stat-icon-box.warning {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.stat-icon-box.success {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* ========== 提交页图标（仅保留位置图标） ========== */
+.notice-icon {
+  font-size: 28rpx;
+  color: #2563EB;
+  margin-right: 12rpx;
+}

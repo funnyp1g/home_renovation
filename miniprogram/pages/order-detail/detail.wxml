@@ -1,0 +1,121 @@
+<!--pages/order-detail/detail.wxml-->
+<view class="page-container">
+  <view wx:if="{{order}}">
+    <!-- 工单状态 -->
+    <view class="status-card">
+      <view class="status-tag status-{{order.status}}">{{statusMap[order.status]}}</view>
+      <view class="status-time">
+        <text class="iconfont icon-time detail-icon"></text>
+        <text>更新时间：{{order.updateTime}}</text>
+      </view>
+    </view>
+
+    <!-- 工单编号 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="iconfont icon-order detail-icon primary"></text>
+        <text>工单信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">工单编号：</text>
+        <text class="info-value">{{order._id}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">提交时间：</text>
+        <text class="info-value">{{order.createTime}}</text>
+      </view>
+    </view>
+
+    <!-- 客户信息 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="iconfont icon-user detail-icon primary"></text>
+        <text>联系信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">客户姓名：</text>
+        <text class="info-value">{{order.customerName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话：</text>
+        <text class="info-value">{{order.customerPhone}}</text>
+      </view>
+    </view>
+
+    <!-- 装修信息 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="iconfont icon-home detail-icon primary"></text>
+        <text>装修信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">装修类型：</text>
+        <text class="info-value">{{order.decorationType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">小区名称：</text>
+        <text class="info-value">{{order.communityName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">房屋面积：</text>
+        <text class="info-value">{{order.area}}㎡</text>
+      </view>
+      <view class="info-row" wx:if="{{order.houseType}}">
+        <text class="info-label">户型：</text>
+        <text class="info-value">{{order.houseType}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.budget}}">
+        <text class="info-label">预算范围：</text>
+        <text class="info-value">{{order.budget}}万元</text>
+      </view>
+      <view class="info-row" wx:if="{{order.expectation}}">
+        <text class="info-label">期望入住：</text>
+        <text class="info-value">{{order.expectation}}</text>
+      </view>
+    </view>
+
+    <!-- 需求描述 -->
+    <view class="info-card" wx:if="{{order.requirements}}">
+      <view class="card-title">
+        <text class="iconfont icon-note detail-icon primary"></text>
+        <text>需求描述</text>
+      </view>
+      <view class="requirements-text">{{order.requirements}}</view>
+    </view>
+
+    <!-- 管理员备注 -->
+    <view class="info-card" wx:if="{{order.adminNote}}">
+      <view class="card-title">
+        <text class="iconfont icon-edit detail-icon primary"></text>
+        <text>管理员备注</text>
+      </view>
+      <view class="requirements-text">{{order.adminNote}}</view>
+    </view>
+
+    <!-- 取消按钮 -->
+    <view class="cancel-section" wx:if="{{order.status === 'pending' || order.status === 'accepted'}}">
+      <button class="cancel-btn" bindtap="cancelOrder">取消工单</button>
+    </view>
+
+    <!-- 状态说明 -->
+    <view class="status-help">
+      <view class="help-title">状态说明</view>
+      <view class="help-item">
+        <view class="help-status status-pending">待处理</view>
+        <view class="help-desc">工单已提交，等待工作人员接单</view>
+      </view>
+      <view class="help-item">
+        <view class="help-status status-accepted">已接单</view>
+        <view class="help-desc">工作人员已接单，将尽快联系您</view>
+      </view>
+      <view class="help-item">
+        <view class="help-status status-cancelled">已取消</view>
+        <view class="help-desc">工单已取消</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="loading-state">
+    <text>加载中...</text>
+  </view>
+</view>

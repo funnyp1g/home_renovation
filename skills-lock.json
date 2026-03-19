@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "pi-planning-with-files": {
+      "source": "OthmanAdi/planning-with-files",
+      "sourceType": "github",
+      "computedHash": "fb1363bf9e26ec8cfc104d356789386929e772109fdf7a065a4d2a606f3d90d7"
+    },
+    "planning-with-files": {
+      "source": "OthmanAdi/planning-with-files",
+      "sourceType": "github",
+      "computedHash": "1bc96bc1af331f1a852a1434429be4390183c2cb6b758affb4f9104a3b555760"
+    }
+  }
+}

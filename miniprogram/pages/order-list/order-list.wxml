@@ -1,0 +1,65 @@
+<!--pages/order-list/order-list.wxml - 无图标版-->
+<view class="page-container">
+  <!-- 状态筛选 -->
+  <view class="filter-bar">
+    <view class="filter-item {{statusFilter === '' ? 'active' : ''}}" data-status="" bindtap="onFilterTap">全部</view>
+    <view class="filter-item {{statusFilter === 'pending' ? 'active' : ''}}" data-status="pending" bindtap="onFilterTap">待接单</view>
+    <view class="filter-item {{statusFilter === 'accepted' ? 'active' : ''}}" data-status="accepted" bindtap="onFilterTap">已接单</view>
+    <view class="filter-item {{statusFilter === 'cancelled' ? 'active' : ''}}" data-status="cancelled" bindtap="onFilterTap">已取消</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <block wx:if="{{orderList.length > 0}}">
+      <view class="order-card" wx:for="{{orderList}}" wx:key="_id" bindtap="onOrderTap" data-order="{{item}}">
+        <view class="order-header">
+          <view class="order-id">
+            <text>订单号：{{item._id}}</text>
+          </view>
+          <view class="order-status status-{{item.status}}">{{statusMap[item.status]}}</view>
+        </view>
+        <view class="order-body">
+          <view class="order-info">
+            <view class="info-row">
+              <text class="info-label">装修类型：</text>
+              <text class="info-value">{{item.decorationType}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">小区名称：</text>
+              <text class="info-value">{{item.communityName}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">房屋面积：</text>
+              <text class="info-value">{{item.area}}㎡</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">提交时间：</text>
+              <text class="info-value">{{item.createTime}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="order-footer">
+          <view class="order-actions" wx:if="{{item.status === 'pending' || item.status === 'accepted'}}">
+            <view class="cancel-btn" catchtap="cancelOrder" data-id="{{item._id}}">取消工单</view>
+          </view>
+          <view class="order-arrow">
+            <text>查看详情</text>
+            <text class="arrow-text">→</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <block wx:else>
+      <view class="empty-state">
+        <view class="empty-state-text">暂无订单</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{hasMore}}">
+    <text>加载中...</text>
+  </view>
+</view>
